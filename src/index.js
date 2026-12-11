@@ -1,9 +1,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { rateLimiter } from 'hono-rate-limiter'
-import projects from './routes/projects'
 import auth from './routes/auth'
-import tasks from './routes/tasks'
 import { authenticate } from './middleware/authenticate'
 import { isApiError } from './utilis/errors'
 import { sendError } from './utilis/response'
@@ -51,8 +49,6 @@ api.route('/auth', auth)
 
 api.use('*', authenticate)
 api.route('/progress', progress)
-api.route('/projects', projects)
-api.route('/tasks', tasks)
 
 app.route('/api', api)
 
