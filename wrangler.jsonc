@@ -6,8 +6,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "projects_db",
-      "database_id": "39d24686-bd6f-4db2-9cbb-c25e06e27d65",
+      "database_name": "tidy_buddy_db",
+      "database_id": "467babea-f3b1-4409-a9d0-94fe66f5070c",
       "migrations_dir": "./src/data/migrations",
     },
   ],

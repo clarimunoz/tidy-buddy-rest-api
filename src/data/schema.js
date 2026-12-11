@@ -74,3 +74,12 @@ export const sessions = sqliteTable(
     index('idx_sessions_user_id').on(table.userId),
   ],
 )
+
+export const cleaningProgress = sqliteTable('cleaning_progress', {
+  userId: integer('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  selectedRoomIds: text('selected_room_ids').notNull().default('[]'),
+  completedTaskIds: text('completed_task_ids').notNull().default('[]'),
+  updatedAt: text('updated_at').notNull(),
+})

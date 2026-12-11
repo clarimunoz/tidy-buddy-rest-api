@@ -1,13 +1,13 @@
 {
-  "name": "my-projects-rest-api",
+  "name": "tidy-buddy-rest-api",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy --minify",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply projects_db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply projects_db --remote"
+    "db:migrate:local": "wrangler d1 migrations apply tidy_buddy_db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply tidy_buddy_db --remote"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
