@@ -7,6 +7,9 @@ import tasks from './routes/tasks'
 import { authenticate } from './middleware/authenticate'
 import { isApiError } from './utilis/errors'
 import { sendError } from './utilis/response'
+import progress from './routes/progress'
+
+api.route('/progress', progress)
 
 const app = new Hono()
 const api = new Hono()
