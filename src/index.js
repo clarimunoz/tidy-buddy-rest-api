@@ -9,8 +9,6 @@ import { isApiError } from './utilis/errors'
 import { sendError } from './utilis/response'
 import progress from './routes/progress'
 
-api.route('/progress', progress)
-
 const app = new Hono()
 const api = new Hono()
 
@@ -44,7 +42,7 @@ app.use(
         c.env.ALLOWED_ORIGINS?.split(',').map((o) => o.trim()) ?? []
       return allowed.includes(origin) ? origin : null
     },
-    allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
   }),
@@ -52,6 +50,7 @@ app.use(
 api.route('/auth', auth)
 
 api.use('*', authenticate)
+api.route('/progress', progress)
 api.route('/projects', projects)
 api.route('/tasks', tasks)
 
